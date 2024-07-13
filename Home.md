@@ -12,6 +12,25 @@
 
 > Note: All random operations can be controlled with `EnumerableExtensions.Random` property.
 
+```C#
+var list1 = new List<string>()
+{
+    "A", "B", "C", "D",
+};
+
+Console.WriteLine(list1.Shuffle().JoinString());
+>>> C, A, D, B
+Console.WriteLine(list1.Shuffle().JoinString());
+>>> C, B, D, A
+
+EnumerableExtensions.Random = new Random(42);
+Console.WriteLine(list1.Shuffle().JoinString());
+>>> C, A, B, D
+EnumerableExtensions.Random = new Random(42);
+Console.WriteLine(list1.Shuffle().JoinString());
+>>> C, A, B, D
+```
+
 ## Base IEnum/IDict
 
 * JoinString
