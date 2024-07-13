@@ -8,6 +8,7 @@
 * [Integers](#Integers)
 * [Strings](#Strings)
 
+
 # Lists Extensions
 
 > Note: All random operations can be controlled with `EnumerableExtensions.Random` property.
@@ -31,6 +32,8 @@ Console.WriteLine(list1.Shuffle().JoinString());
 >>> C, A, B, D
 ```
 
+_[Back to contents](#Contents)_
+
 ## Base IEnum/IDict
 
 * JoinString
@@ -39,6 +42,10 @@ Console.WriteLine(list1.Shuffle().JoinString());
 * DictionaryEquality
 
 ### JoinString
+Concatenates all the values in the specified collection, using the specified separator between each string.
+
+_Yep, similar to `string.Join`, but shorter._
+
 ```C#
 var list = new List<string>()
 {
@@ -50,6 +57,8 @@ Console.WriteLine(list.JoinString());
 ```
 
 ### Shuffle
+Shuffles the elements of the specified collection.
+
 ```C#
 var list = new List<string>()
 {
@@ -61,6 +70,8 @@ Console.WriteLine(list.Shuffle().JoinString());
 ```
 
 ### SequenceEquality
+Determines whether two collections are equal by comparing their elements. Order insensitive.
+
 ```C#
 var list1 = new List<string>()
 {
@@ -90,6 +101,8 @@ Console.WriteLine(list1.SequenceEquality(list3));
 ```
 
 ### DictionaryEquality
+Determines whether two dictionaries are equal by comparing their keys and values. Order insensitive.
+
 ```C#
 var list1 = new Dictionary<string, int>()
 {
@@ -134,25 +147,119 @@ Console.WriteLine(list1.DictionaryEquality(list4));
 >>> False
 ```
 
-[Back to contents](#Contents)
+_[Back to contents](#Contents)_
 
 ## Integer Extensions
 
-[Back to contents](#Contents)
+* ShiftValues
+* FirstAvailableValue
+
+### ShiftValues
+Shifts each number in the list by a specified amount.
+```C#
+var samples = 7;
+Console.WriteLine(samples.ToRange().ShiftValues(10).JoinString());
+>>> 10, 11, 12, 13, 14, 15, 16
+Console.WriteLine(samples.ToRange(0).ShiftValues(10).JoinString());
+>>> 10, 10, 10, 10, 10, 10, 10
+```
+
+### FirstAvailableValue
+Finds the first available integer value that is greater than a specified minimum value and not present in the list.
+
+```C#
+var database_ids = new List<long>() { 1, 2, 4, 5, 6 };
+Console.WriteLine(database_ids.FirstAvailableValue(0));
+>>> 0
+Console.WriteLine(database_ids.FirstAvailableValue(1));
+>>> 3
+```
+
+_[Back to contents](#Contents)_
 
 ## Boolean Extensions
 
-[Back to contents](#Contents)
+* AllTrue()
+* AllFalse()
+* AnyTrue()
+* AnyFalse()
+
+### AllTrue()
+Determines whether elements in the sequence are true.
+
+```C#
+var list = new List<long>() { 1, 2, 3, 4, 5, 6 };
+Console.WriteLine(list.Select(x => x % 2 == 0).AllTrue());
+>>> False
+```
+
+### AllFalse()
+Determines whether elements in the sequence are false.
+
+```C#
+var list = new List<long>() { 1, 2, 3, 4, 5, 6 };
+Console.WriteLine(list.Select(x => x % 2 == 0).AllFalse());
+>>> False
+```
+
+### AnyTrue()
+Determines whether any element in the sequence is true.
+
+```C#
+var list = new List<long>() { 1, 2, 3, 4, 5, 6 };
+Console.WriteLine(list.Select(x => x % 2 == 0).AnyTrue());
+>>> True
+```
+
+### AnyFalse()
+Determines whether any element in the sequence is false.
+
+```C#
+var list = new List<long>() { 1, 2, 3, 4, 5, 6 };
+Console.WriteLine(list.Select(x => x % 2 == 0).AnyFalse());
+>>> True
+```
+
+_[Back to contents](#Contents)_
 
 ## String Extensions
 
-[Back to contents](#Contents)
+* TrimAll
+
+### TrimAll
+Trims whitespace from each string in the specified collection.
+
+_[Back to contents](#Contents)_
 
 
 # Integers
 
-[Back to contents](#Contents)
+* ToRange()
+
+## ToRange
+Generates a list of integers in a specified range.
+
+```C#
+var samples = 7;
+Console.WriteLine(samples.ToRange().JoinString());
+>>> 0, 1, 2, 3, 4, 5, 6
+Console.WriteLine(samples.ToRange(0).JoinString());
+>>> 0, 0, 0, 0, 0, 0, 0
+```
+
+_[Back to contents](#Contents)_
 
 # Strings
 
-[Back to contents](#Contents)
+* Multiply
+
+## Multiply
+Repeats the specified string a given number of times.
+
+```C#
+var data = "Go";
+Console.WriteLine(data.Multiply(3));
+>>> GoGoGo
+```
+
+_[Back to contents](#Contents)_
