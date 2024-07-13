@@ -1,1 +1,3 @@
-Welcome to the SKitLs.Utils.Extensions wiki!
+# Contents
+
+[Back to contents](#Contents)
