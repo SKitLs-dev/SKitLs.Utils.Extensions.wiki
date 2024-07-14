@@ -1,4 +1,4 @@
-_Wiki version: 0.1.x_
+_Wiki package version: 0.1.x_
 
 _Review Date: 14.07.2024_
 
