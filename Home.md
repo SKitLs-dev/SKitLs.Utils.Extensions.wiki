@@ -229,12 +229,17 @@ _[Back to contents](#Contents)_
 ## String Extensions
 
 * TrimAll
+* JoinAll
 
 ### TrimAll
 Trims whitespace from each string in the specified collection.
 
 _[Back to contents](#Contents)_
 
+### JoinAll
+Joins all elements of a collection of strings into a single string, with each element separated by the specified separator.
+
+_[Back to contents](#Contents)_
 
 # Integers
 
