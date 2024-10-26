@@ -1,11 +1,12 @@
-_Wiki package version: 0.1.x_
+_Wiki package version: 0.2.x_
 
-_Review Date: 14.07.2024_
+_Review Date: 26.10.2024_
 
 # Contents
 
 * [Lists Extensions](#Lists-Extensions)
   * [Base IEnum/IDict](#Base-IEnumIDict)
+  * [Random IEnum](#Random-IEnum-Extensions)
   * [Integer Extensions](#Integer-Extensions)
   * [Boolean Extensions](#Boolean-Extensions)
   * [String Extensions](#String-Extensions)
@@ -152,6 +153,31 @@ Console.WriteLine(list1.DictionaryEquality(list4));
 ```
 
 _[Back to contents](#Contents)_
+
+
+## Random IEnum Extensions
+
+* Take Random
+* Select Sample
+
+### Random Value
+Selects a random element from a collection. This method is an extension of IEnumerable and returns one random item.
+```C#
+var items = new List<int> { 1, 2, 3, 4, 5 };
+Console.WriteLine(items.Random());
+>>> Outputs a random item, e.g., "3"
+```
+
+### Select Sample
+Generates a specified number of random items from a collection. This method randomly shuffles the collection and takes the desired count.
+```C#
+var items = new List<int> { 1, 2, 3, 4, 5 };
+Console.WriteLine(items.Sample(3).JoinString());
+>>> Outputs 3 random items, e.g., "2, 4, 1"
+```
+
+_[Back to contents](#Contents)_
+
 
 ## Integer Extensions
 
